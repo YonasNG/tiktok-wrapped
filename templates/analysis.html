@@ -1,0 +1,116 @@
+{# Macro for stat cards #}
+{% macro stat_card(label, value, subtitle=None, highlight=False) %}
+<div class="stat-card {{ 'stat-card-highlight' if highlight else '' }}">
+    <div class="stat-label">{{ label }}</div>
+    <div class="stat-value">{{ value }}</div>
+    {% if subtitle %}<div class="stat-subtitle">{{ subtitle }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{# Macro for tables #}
+{% macro data_table(title, data, col1="Item", col2="Count", format_dates=False) %}
+{% if data %}
+<div class="data-table-wrapper">
+    <h4 class="table-title">{{ title }}</h4>
+    <div class="table-responsive">
+        <table class="table data-table">
+            <thead><tr><th>{{ col1 }}</th><th class="text-end">{{ col2 }}</th></tr></thead>
+            <tbody>
+            {% for key, val in (data.items() if data is mapping else data) %}
+                <tr><td>{% if format_dates %}{{ key|pretty_date }}{% else %}{{ key }}{% endif %}</td><td class="text-end">{{ val }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endmacro %}
+
+{# Macro for activity section #}
+{% macro activity_section(title, activity, icon="", always_show=False) %}
+{% if activity.total > 0 or always_show %}
+<section class="analysis-section">
+    <h3 class="section-title">{{ icon }} {{ title }}</h3>
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">{{ stat_card("Total", activity.total, highlight=True) }}</div>
+        <div class="col-sm-4">{{ stat_card("First", activity.first|pretty_date if activity.first else "N/A") }}</div>
+        <div class="col-sm-4">{{ stat_card("Last", activity.last|pretty_date if activity.last else "N/A") }}</div>
+    </div>
+    {% if activity.most_active_day %}
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6">{{ stat_card("Most Active Day", activity.most_active_day|pretty_date) }}</div>
+        <div class="col-sm-6">{{ stat_card("Count That Day", activity.most_active_count) }}</div>
+    </div>
+    {% endif %}
+    {% if activity.total > 0 %}
+    {{ data_table("Per Year", activity.per_year, "Year", "Count") }}
+    {% endif %}
+</section>
+{% endif %}
+{% endmacro %}
+
+<a href="{{ url_for('index') }}" class="site-logo">TikTok Wrapped</a>
+
+<div class="container py-5 analysis-container">
+    <!-- Header -->
+    <header class="text-center mb-5">
+        {% if result.display_name %}
+        <h1 class="display-4 fw-bold gradient-text mb-2">{{ result.display_name }}'s</h1>
+        {% endif %}
+        <h2 class="display-5 fw-bold text-white">TikTok Wrapped</h2>
+        <p class="text-white-50 mt-2">Here's your complete analysis</p>
+    </header>
+
+    <!-- Main Stats Hero -->
+    <section class="hero-stats mb-5">
+        <div class="row g-4 justify-content-center">
+            <div class="col-6 col-md-3">
+                {{ stat_card("Videos Watched", result.total_videos, highlight=True) }}
+            </div>
+            <div class="col-6 col-md-3">
+                {{ stat_card("Watch Time", result.watch_time_formatted, "≈ " ~ result.watch_time_days ~ " days", highlight=True) }}
+            </div>
+            <div class="col-6 col-md-3">
+                {{ stat_card("Sessions", result.total_sessions, highlight=True) }}
+            </div>
+            <div class="col-6 col-md-3">
+                {{ stat_card("Longest Session", result.longest_session, highlight=True) }}
+            </div>
+        </div>
+    </section>
+
+    <!-- Watch History Details -->
+    <section class="analysis-section">
+        <h3 class="section-title">📺 Watch History</h3>
+        
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-md-4">{{ stat_card("First Video", result.first_video|pretty_date) }}</div>
+            <div class="col-sm-6 col-md-4">{{ stat_card("Last Video", result.last_video|pretty_date) }}</div>
+            <div class="col-sm-12 col-md-4">{{ stat_card("Most Active Day", result.most_active_day|pretty_date, result.most_active_count ~ " videos") }}</div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">{{ stat_card("Average Session", result.avg_session) }}</div>
+            <div class="col-md-6">{{ stat_card("Longest Session", result.longest_session) }}</div>
+        </div>
+
+        {{ data_table("Videos Per Year", result.videos_per_year, "Year", "Videos") }}
+
+        <div class="mt-4">
+            {{ data_table("🏆 Top 10 Most Active Days", result.top_days, "Date", "Videos", format_dates=True) }}
+        </div>
+    </section>
+
+    <!-- Activity Sections -->
+    {{ activity_section("Likes", result.likes, "❤️") }}
+    {{ activity_section("Shares", result.shares, "🔗") }}
+    {{ activity_section("Comments", result.comments, "💬", always_show=True) }}
+
+    <!-- Footer Action -->
+    <div class="text-center mt-5 pt-4">
+        <a href="{{ url_for('upload') }}" class="btn btn-primary btn-lg btn-rounded-lg">
+            Upload Another File
+        </a>
+        <p class="text-white-50 mt-3 small">Your data is processed locally and never stored.</p>
+    </div>
+</div>

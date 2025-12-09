@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block logo %}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <header class="mb-4 text-center">
+        <h1 class="display-4 fw-bold m-0">TikTok Wrapped</h1>
+    </header>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h2 class="card-title h4">Get Personalized TikTok Analytics</h2>
+                    </div>
+                    <div class="mb-4">
+                        <p class="card-text mb-3">
+                            TikTok Wrapped provides detailed statistics about your usage patterns, 
+                            and activity history on TikTok.
+                        </p>
+                        <p class="card-text mb-3">
+                            To begin, you'll need to download your TikTok data in JSON or Zip format from the TikTok app.
+                        </p>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="https://www.tiktok.com/setting/download-your-data" target="_blank" class="btn btn-primary">Request my TikTok data.</a>
+                        <a href="{{ url_for('upload') }}" class="btn btn-primary">I already have my Tiktok data, continue.</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Upload Error{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <header class="mb-4 text-center">
+        <h1 class="display-4 fw-bold m-0">TikTok Wrapped</h1>
+    </header>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h1 class="display-4 text-danger mb-3">❌ Oops!</h1>
+                    <p class="lead mb-4">{{ message }}</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="{{ url_for('upload') }}" class="btn btn-primary">Try Again</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}Upload Data{% endblock %}
+
+{% block content %}
+    <div class="container py-5">
+        <header class="position-relative mb-4">
+            <h1 class="display-4 fw-bold text-center m-0">Upload Your TikTok Data</h1>
+        </header>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <h2 class="h4 mb-3 text-center">Select Your TikTok Data File</h2>
+                <p class="mb-4 text-center">Upload the JSON or Zip file you downloaded from TikTok.</p>
+
+                <form id="uploadForm" action="{{ url_for('process_upload') }}" method="post" enctype="multipart/form-data">
+                    <div class="mb-3 text-center">
+                        <label class="btn btn-primary" role="button">
+                            Select file
+                            <input id="tiktokFile" type="file" name="tiktokFile" accept=".json,.zip" required hidden>
+                        </label>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

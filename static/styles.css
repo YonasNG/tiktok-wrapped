@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700;900&display=swap');
+
+/* ========== CSS CUSTOM PROPERTIES ========== */
+:root {
+  --color-bg: #1a1a1a;
+  --color-surface: #2a2a2a;
+  --color-border: #3a3a3a;
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.65);
+  --color-text-subtle: rgba(255, 255, 255, 0.5);
+  --color-link: #6ea8fe;
+  --color-primary: #ff0050;
+  --color-secondary: #00f2ea;
+  --gradient-primary: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --transition-fast: 0.2s ease;
+}
+
+/* ========== BASE STYLES ========== */
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--color-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ========== COMPONENTS ========== */
+
+/* Cards */
+.card {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.card a:not(.btn) {
+  color: var(--color-link);
+}
+
+/* Buttons */
+.btn {
+  color: var(--color-text) !important;
+}
+
+.btn-light {
+  color: #000 !important;
+}
+
+.btn-outline-light:hover {
+  color: #000 !important;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(255, 0, 80, 0.3);
+  background: var(--gradient-primary);
+}
+
+.btn-rounded-lg {
+  border-radius: 50px;
+  padding: 12px 40px;
+  font-weight: bold;
+  font-family: var(--font-display);
+}
+
+/* List Groups */
+.list-group-item {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.list-group-item a {
+  color: var(--color-link);
+}
+
+.list-group-item + .list-group-item {
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Utilities */
+.text-muted {
+  color: var(--color-text-muted) !important;
+}
+
+.gradient-text {
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Site Logo */
+.site-logo {
+  position: fixed;
+  top: 1rem;
+  left: 1.5rem;
+  z-index: 1050;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color-text);
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.site-logo:hover {
+  color: var(--color-text);
+  opacity: 1;
+}
+
+/* ========== SLIDESHOW STYLES ========== */
+.slideshow-body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #000 0%, #070707 100%);
+  overflow: hidden;
+}
+
+.slideshow-carousel .carousel-item {
+  display: none;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.slideshow-carousel .carousel-item.active {
+  display: flex !important;
+}
+
+.slideshow-content {
+  text-align: center;
+  color: var(--color-text);
+  max-width: 90%;
+}
+
+.slideshow-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  opacity: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.slideshow-bigstat {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 900;
+  margin-top: 0.5rem;
+  letter-spacing: -2px;
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.slideshow-skip-btn {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1050;
+}
+
+.slide-subtitle {
+  font-size: 1.25rem;
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+
+.slide-text {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.slide-text-mb {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+
+.slide-note {
+  font-size: 1.5rem;
+  margin-top: 10px;
+  opacity: 0.8;
+  font-weight: 300;
+}
+
+.slide-date-stat {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.line-height-tight {
+  line-height: 1.1;
+}
+
+/* ========== ANALYSIS PAGE STYLES ========== */
+.analysis-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 80px;
+}
+
+/* Stat Cards */
+.stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  height: 100%;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stat-card-highlight {
+  background: linear-gradient(135deg, rgba(255, 0, 80, 0.15), rgba(0, 242, 234, 0.15));
+  border-color: rgba(255, 0, 80, 0.3);
+}
+
+.stat-card-highlight:hover {
+  background: linear-gradient(135deg, rgba(255, 0, 80, 0.2), rgba(0, 242, 234, 0.2));
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.stat-card-highlight .stat-value {
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-subtle);
+  margin-top: 0.25rem;
+}
+
+/* Sections */
+.analysis-section {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Data Tables */
+.data-table-wrapper {
+  margin-bottom: 1rem;
+}
+
+.table-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.data-table {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.data-table thead th {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+}
+
+.data-table tbody td {
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--color-text);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+
+.data-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Hero Stats */
+.hero-stats {
+  background: linear-gradient(135deg, rgba(255, 0, 80, 0.1), rgba(0, 242, 234, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+}
+
+/* Analysis View Transition */
+#analysisView {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Hidden view (used for analysis view before transition) */
+.hidden-view {
+  display: none;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .analysis-container {
+    padding-top: 60px;
+  }
+  
+  .analysis-section,
+  .hero-stats {
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+  }
+  
+  .stat-value {
+    font-size: 1.25rem;
+  }
+}
+

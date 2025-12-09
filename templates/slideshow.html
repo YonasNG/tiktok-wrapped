@@ -1,0 +1,135 @@
+{% extends "layout.html" %}
+
+{% block body_class %}slideshow-body{% endblock %}
+
+{% block logo %}
+<a href="{{ url_for('index') }}" class="site-logo">TikTok Wrapped</a>
+<button id="skipBtn" class="btn btn-outline-light slideshow-skip-btn">Skip</button>
+{% endblock %}
+
+{% block content %}
+<!-- Slideshow View -->
+<div id="slideshowView">
+    <div id="summaryCarousel" class="carousel slide slideshow-carousel" data-bs-ride="carousel" data-bs-interval="3500">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="slideshow-content">
+                    <h3 class="slideshow-title display-6 mb-3">
+                        {% if result.display_name %}Hi, {{ result.display_name }}!{% else %}Hi there!{% endif %}
+                    </h3>
+                    <p class="lead">Here's your TikTok Wrapped</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="slideshow-content">
+                    <div class="slide-subtitle">Since {{ result.first_video|pretty_date }}</div>
+                    <div class="slide-text">You watched</div>
+                    <div class="slideshow-bigstat"><span class="animate-num">{{ result.total_videos }}</span></div>
+                    <div class="slide-text">videos</div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="slideshow-content">
+                    <div class="slide-text">You spent</div>
+                    <div class="slideshow-bigstat">
+                        <span class="animate-num">{{ result.watch_time_hours }}</span>h
+                        <span class="animate-num">{{ result.watch_time_mins }}</span>m
+                    </div>
+                    <div class="slide-text">watching TikTok</div>
+                    {% if result.watch_time_days >= 1 %}
+                    <div class="slide-note">(that's {{ result.watch_time_days }} days!)</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="slideshow-content">
+                    <div class="slide-text">You liked</div>
+                    <div class="slideshow-bigstat"><span class="animate-num">{{ result.likes.total }}</span></div>
+                    <div class="slide-text">videos</div>
+                </div>
+            </div>
+
+            {% if result.likes.most_active_day %}
+            <div class="carousel-item">
+                <div class="slideshow-content">
+                    <div class="slide-text-mb">Your biggest liking spree was on</div>
+                    <div class="slideshow-bigstat slide-date-stat">
+                        {{ result.likes.most_active_day|pretty_date }}
+                    </div>
+                    <div class="slide-text">You liked</div>
+                    <div class="slideshow-bigstat line-height-tight">
+                        <span class="animate-num">{{ result.likes.most_active_count }}</span>
+                    </div>
+                    <div class="slide-text">videos that day</div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="carousel-item">
+                <div class="slideshow-content">
+                    <div class="slide-text">You posted</div>
+                    <div class="slideshow-bigstat"><span class="animate-num">{{ result.comments.total }}</span></div>
+                    <div class="slide-text">comments</div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="slideshow-content">
+                    <div class="slide-text-mb">Your most active watching day was</div>
+                    <div class="slideshow-bigstat slide-date-stat">
+                        {{ result.most_active_day|pretty_date }}
+                    </div>
+                    <div class="slide-text">You watched</div>
+                    <div class="slideshow-bigstat line-height-tight">
+                        <span class="animate-num">{{ result.most_active_count }}</span>
+                    </div>
+                    <div class="slide-text">videos that day</div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="slideshow-content">
+                    <div class="slide-text">Your longest session lasted</div>
+                    <div class="slideshow-bigstat">
+                        <span class="animate-num">{{ result.longest_session_mins }}</span>
+                    </div>
+                    <div class="slide-text">minutes</div>
+                    {% if result.longest_session_mins >= 60 %}
+                    <div class="slide-note">
+                        (that's {{ (result.longest_session_mins / 60)|round(1) }} hours!)
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="slideshow-content">
+                    <div class="slide-text">You opened TikTok</div>
+                    <div class="slideshow-bigstat"><span class="animate-num">{{ result.total_sessions }}</span></div>
+                    <div class="slide-text">times</div>
+                    <button id="finishBtn" class="btn btn-light btn-lg mt-5 btn-rounded-lg">See Full Analysis</button>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#summaryCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#summaryCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</div>
+
+<!-- Analysis View (hidden initially, shown when user clicks Skip/Finish) -->
+<div id="analysisView" class="hidden-view">
+    {% include "analysis.html" %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
